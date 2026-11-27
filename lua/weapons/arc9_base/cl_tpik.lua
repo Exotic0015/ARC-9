@@ -1310,6 +1310,7 @@ function SWEP:DoTPIK(isdepth)
     local ply_spine_index = GetCachedBoneIndex(ply, "ValveBiped.Bip01_Spine4")
     if ! ply_spine_index then return end
     local ply_spine_matrix = entityGetBoneMatrix(ply, ply_spine_index)
+    if not ply_spine_matrix then return end
     local wmpos = ply_spine_matrix:GetTranslation()
 
     -- local headcam = self:GetCameraControl(wm)
