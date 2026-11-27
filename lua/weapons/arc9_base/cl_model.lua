@@ -415,10 +415,9 @@ function SWEP:SetupModel(wm, lod, cm)
         end
 
         local csmodel = ClientsideModel(self.WorldModelMirror or self.ViewModel)
+        if !IsValid(csmodel) then return end
         csmodel.weapon = self
         basemodel = csmodel
-
-        if !IsValid(csmodel) then return end
 
         csmodel:SetNoDraw(true)
         csmodel.atttbl = {}
