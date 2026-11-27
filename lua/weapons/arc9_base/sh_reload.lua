@@ -208,8 +208,10 @@ function SWEP:CancelReload()
     self:SetCycleFinishTime(0)
     self:SetNeedTriggerPress(false) -- Allows you to keep spraying with Auto-Reload
     local vm = self:GetVM()
-    vm:SetSequence(0)
-    vm:SetCycle(0)
+    if vm then
+        vm:SetSequence(0)
+        vm:SetCycle(0)
+    end
     self:SetAnimLockTime(0)
     self:PlayAnimation("idle")
     self:DoPlayerAnimationEvent(ACT_HL2MP_GESTURE_RELOAD_MAGIC)
